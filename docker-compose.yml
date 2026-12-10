@@ -4,21 +4,46 @@ services:
     expose:
       - "8080"
     environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
     restart: unless-stopped
 
   caddy:
     image: caddy:2
-    command: caddy reverse-proxy --from srv2259713.hstgr.cloud --to aspnet-app:8080
+    environment:
+      - DOMAIN=srv2259713.hstgr.cloud
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
       - caddy_data:/data
+      - caddy_config:/config
     depends_on:
       - aspnet-app
     restart: unless-stopped
 
 volumes:
   caddy_data:
+  caddy_config:
+
+configs:
+  caddyfile:
+    content: |
+      # https://SEU-DOMINIO  -> abre o app (certificado HTTPS automático, Let's Encrypt)
+      {$$DOMAIN} {
+        reverse_proxy aspnet-app:8080
+      }
+
+      # http://SEU-DOMINIO  -> redireciona para HTTPS
+      http://{$$DOMAIN} {
+        redir https://{$$DOMAIN}{uri} permanent
+      }
+
+      # qualquer outro acesso na porta 80 (ex.: http://IP-DA-VPS) também abre o app
+      :80 {
+        reverse_proxy aspnet-app:8080
+      }
