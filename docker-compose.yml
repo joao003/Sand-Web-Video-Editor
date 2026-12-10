@@ -40,10 +40,16 @@ configs:
       }
 
       # https://www.dominio -> redireciona para https://dominio
-      http://{$$DOMAIN} {
+      www.{$$DOMAIN} {
         redir https://{$$DOMAIN}{uri} permanent
       }
 
+      # http://dominio e http://www.dominio -> redireciona para https://dominio
+      http://{$$DOMAIN}, http://www.{$$DOMAIN} {
+        redir https://{$$DOMAIN}{uri} permanent
+      }
+
+      # acesso pelo IP da VPS (http://IP) continua abrindo o app
       :80 {
         reverse_proxy aspnet-app:8080
       }
