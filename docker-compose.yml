@@ -34,17 +34,22 @@ volumes:
 configs:
   caddyfile:
     content: |
-      # https://SEU-DOMINIO  -> abre o app (certificado HTTPS automático, Let's Encrypt)
+      # https://dominio -> abre o app (HTTPS automático, Let's Encrypt)
       {$$DOMAIN} {
         reverse_proxy aspnet-app:8080
       }
 
-      # http://SEU-DOMINIO  -> redireciona para HTTPS
-      http://{$$DOMAIN} {
+      # https://www.dominio -> redireciona para https://dominio
+      www.{$$DOMAIN} {
         redir https://{$$DOMAIN}{uri} permanent
       }
 
-      # qualquer outro acesso na porta 80 (ex.: http://IP-DA-VPS) também abre o app
+      # http://dominio e http://www.dominio -> redireciona para https://dominio
+      http://{$$DOMAIN}, http://www.{$$DOMAIN} {
+        redir https://{$$DOMAIN}{uri} permanent
+      }
+
+      # acesso pelo IP da VPS (http://IP) continua abrindo o app
       :80 {
         reverse_proxy aspnet-app:8080
       }
