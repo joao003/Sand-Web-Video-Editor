@@ -11,7 +11,7 @@ services:
   caddy:
     image: caddy:2
     environment:
-      - DOMAIN=srv2259713.hstgr.cloud
+      - DOMAIN=sandwebvideoeditor.com
     configs:
       - source: caddyfile
         target: /etc/caddy/Caddyfile
