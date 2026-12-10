@@ -3,6 +3,7 @@ name: Deploy ASP.NET to Hostinger VPS
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -17,3 +18,4 @@ jobs:
           api-key: ${{ secrets.HOSTINGER_API_KEY }}
           virtual-machine: ${{ vars.HOSTINGER_VM_ID }}
           project-name: sandwebvideoeditor
+          docker-compose-path: docker-compose.yml
