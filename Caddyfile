@@ -1,3 +1,0 @@
-sandwebvideoeditor.com {
-    reverse_proxy aspnet-app:8080
-}
