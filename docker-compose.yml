@@ -15,8 +15,8 @@ services:
     image: caddy:2
     environment:
       - DOMAIN=sandwebvideoeditor.com
-      # endereço do Paradise House Builder (troque quando ele tiver domínio próprio)
-      - PARADISE_DOMAIN=srv2259713.hstgr.cloud
+      # endereço do Paradise House Builder
+      - PARADISE_DOMAIN=paradisehousebuilder.com
     configs:
       - source: caddyfile
         target: /etc/caddy/Caddyfile
