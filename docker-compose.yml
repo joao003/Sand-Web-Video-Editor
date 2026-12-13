@@ -9,10 +9,14 @@ services:
       - ASPNETCORE_URLS=http://+:8080
     restart: unless-stopped
 
+  # Este Caddy é o único proxy da VPS: atende o Sand Web Video Editor
+  # e também o Paradise House Builder (outro projeto Docker).
   caddy:
     image: caddy:2
     environment:
       - DOMAIN=sandwebvideoeditor.com
+      # endereço do Paradise House Builder (troque quando ele tiver domínio próprio)
+      - PARADISE_DOMAIN=srv2259713.hstgr.cloud
     configs:
       - source: caddyfile
         target: /etc/caddy/Caddyfile
@@ -23,6 +27,9 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - default   # para chegar no aspnet-app
+      - proxy     # para chegar no paradise-web (projeto paradisehousebuilder)
     depends_on:
       - aspnet-app
     restart: unless-stopped
@@ -31,9 +38,16 @@ volumes:
   caddy_data:
   caddy_config:
 
+networks:
+  proxy:
+    # criada uma única vez na VPS com: docker network create proxy
+    external: true
+
 configs:
   caddyfile:
     content: |
+      # ---------- Sand Web Video Editor ----------
+
       # https://dominio -> abre o app (HTTPS automático, Let's Encrypt)
       {$$DOMAIN} {
         reverse_proxy aspnet-app:8080
@@ -49,7 +63,18 @@ configs:
         redir https://{$$DOMAIN}{uri} permanent
       }
 
-      # acesso pelo IP da VPS (http://IP) continua abrindo o app
+      # ---------- Paradise House Builder (projeto paradisehousebuilder) ----------
+
+      {$$PARADISE_DOMAIN} {
+        encode zstd gzip
+        reverse_proxy paradise-web:8080
+      }
+
+      http://{$$PARADISE_DOMAIN} {
+        redir https://{$$PARADISE_DOMAIN}{uri} permanent
+      }
+
+      # ---------- Acesso pelo IP da VPS (http://IP) continua abrindo o editor ----------
       :80 {
         reverse_proxy aspnet-app:8080
       }
