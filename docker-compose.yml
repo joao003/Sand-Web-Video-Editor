@@ -8,73 +8,32 @@ services:
       - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
       - ASPNETCORE_URLS=http://+:8080
     restart: unless-stopped
-
-  # Este Caddy é o único proxy da VPS: atende o Sand Web Video Editor
-  # e também o Paradise House Builder (outro projeto Docker).
-  caddy:
-    image: caddy:2
-    environment:
-      - DOMAIN=sandwebvideoeditor.com
-      # endereço do Paradise House Builder
-      - PARADISE_DOMAIN=paradisehousebuilder.com
-    configs:
-      - source: caddyfile
-        target: /etc/caddy/Caddyfile
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - caddy_data:/data
-      - caddy_config:/config
     networks:
-      - default   # para chegar no aspnet-app
-      - proxy     # para chegar no paradise-web (projeto paradisehousebuilder)
-    depends_on:
-      - aspnet-app
-    restart: unless-stopped
+      - default
+      - traefik-proxy
+    labels:
+      - traefik.enable=true
 
-volumes:
-  caddy_data:
-  caddy_config:
+      - traefik.docker.network=traefik-proxy
+      - traefik.http.services.sandweb.loadbalancer.server.port=8080
+
+      - traefik.http.routers.sandweb.rule=Host(`sandwebvideoeditor.com`)
+      - traefik.http.routers.sandweb.entrypoints=websecure
+      - traefik.http.routers.sandweb.tls.certresolver=letsencrypt
+
+      - traefik.http.routers.sandweb-www.rule=Host(`www.sandwebvideoeditor.com`)
+      - traefik.http.routers.sandweb-www.entrypoints=websecure
+      - traefik.http.routers.sandweb-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.sandweb-www.middlewares=sandweb-canonico
+
+      - traefik.http.routers.sandweb-http.rule=Host(`sandwebvideoeditor.com`) || Host(`www.sandwebvideoeditor.com`)
+      - traefik.http.routers.sandweb-http.entrypoints=web
+      - traefik.http.routers.sandweb-http.middlewares=sandweb-canonico
+
+      - traefik.http.middlewares.sandweb-canonico.redirectregex.regex=^https?://(www\.)?sandwebvideoeditor\.com/(.*)
+      - traefik.http.middlewares.sandweb-canonico.redirectregex.replacement=https://sandwebvideoeditor.com/$${2}
+      - traefik.http.middlewares.sandweb-canonico.redirectregex.permanent=true
 
 networks:
-  proxy:
-    # criada uma única vez na VPS com: docker network create proxy
+  traefik-proxy:
     external: true
-
-configs:
-  caddyfile:
-    content: |
-      # ---------- Sand Web Video Editor ----------
-
-      # https://dominio -> abre o app (HTTPS automático, Let's Encrypt)
-      {$$DOMAIN} {
-        reverse_proxy aspnet-app:8080
-      }
-
-      # https://www.dominio -> redireciona para https://dominio
-      www.{$$DOMAIN} {
-        redir https://{$$DOMAIN}{uri} permanent
-      }
-
-      # http://dominio e http://www.dominio -> redireciona para https://dominio
-      http://{$$DOMAIN}, http://www.{$$DOMAIN} {
-        redir https://{$$DOMAIN}{uri} permanent
-      }
-
-      # ---------- Paradise House Builder (projeto paradisehousebuilder) ----------
-
-      {$$PARADISE_DOMAIN} {
-        encode zstd gzip
-        reverse_proxy paradise-web:8080
-      }
-
-      http://{$$PARADISE_DOMAIN} {
-        redir https://{$$PARADISE_DOMAIN}{uri} permanent
-      }
-
-      # ---------- Acesso pelo IP da VPS (http://IP) continua abrindo o editor ----------
-      :80 {
-        reverse_proxy aspnet-app:8080
-      }
