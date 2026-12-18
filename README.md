@@ -17,6 +17,22 @@ O Sand Web Video Editor é um aplicativo de edição de vídeo feito para rodar 
 * A renderização de vídeo é feita através de FFMpeg
 * Funciona em desktops, notebooks, smartphones e tablets, tanto teclado e mouse quanto touchscreen. Mas o uso de teclado e mouse é recomendável
 
+# Link para utilização de aplicativo
+
+Para usar o aplicativo diretamente no navegador da web, acesse esse site: www.sandwebvideoeditor.com
+
+# Instalação local
+
+Para realizar a instalação local em dispositivo, segue esses comandos, é necessário ter o NET 10.0 ou superior instalado:
+
+```
+git clone https://github.com/joao003/Sand-Web-Video-Editor.git
+cd Sand-Web-Video-Editor
+cd SandWebVideoEditor
+dotnet build -c Release
+dotnet run
+```
+
 # Demonstração de Vídeo feito em Sand Web Video Editor
 
 https://github.com/user-attachments/assets/30eb807c-343b-4d00-9423-450c06843b46
