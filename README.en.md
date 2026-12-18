@@ -17,6 +17,22 @@ Sand Web Video Editor is a video editing application designed to run directly in
 * Video rendering is performed using FFmpeg
 * Works on desktops, laptops, smartphones, and tablets, supporting both keyboard/mouse and touchscreen inputs, though using a keyboard and mouse is recommended
 
+# Link for Using App
+
+To use this app directly in web browser, access this website: www.sandwebvideoeditor.com
+
+# Local installation
+
+To do a local installation in the device, follow these commands, it's necessary to have NET 10.0 or newer installed:
+
+```
+git clone https://github.com/joao003/Sand-Web-Video-Editor.git
+cd Sand-Web-Video-Editor
+cd SandWebVideoEditor
+dotnet build -c Release
+dotnet run
+```
+
 # Sand Web Video Editor Demonstration Video
 
 https://github.com/user-attachments/assets/12572d5b-e0c9-49e9-b359-e52d01768a12
