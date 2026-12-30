@@ -2,6 +2,8 @@
 
 ![logo](https://github.com/joao003/Sand-Web-Video-Editor/blob/main/sandwebvideoeditorlogoalt.png)
 
+www.sandwebvideoeditor.com
+
 O Sand Web Video Editor é um aplicativo simples de edição de vídeo feito para rodar diretamente na navegador da web sem precisar da instalação.
 
 # Recursos
@@ -16,10 +18,6 @@ O Sand Web Video Editor é um aplicativo simples de edição de vídeo feito par
 * Permite a exportar o projeto em vídeo em MP4 com resoluções de 480p, 720p ou 1080p
 * A renderização de vídeo é feita através de FFMpeg
 * Funciona em desktops, notebooks, smartphones e tablets, tanto teclado e mouse quanto touchscreen. Mas o uso de teclado e mouse é recomendável
-
-# Link para utilização de aplicativo
-
-Para usar o aplicativo diretamente no navegador da web, acesse esse site: www.sandwebvideoeditor.com
 
 # Instalação local
 
