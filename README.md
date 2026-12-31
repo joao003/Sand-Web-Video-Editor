@@ -10,7 +10,7 @@ O Sand Web Video Editor é um aplicativo simples de edição de vídeo feito par
 
 <img width="1920" height="939" alt="sandwebvideoeditorscreenshot" src="https://github.com/user-attachments/assets/751cad6e-9db5-4c6f-9241-f5945f7b7386" />
 
-* O aplicativo foi codificado em ASP.NET MVC Razor, C#, HTML, JavaScript e CSS
+* O aplicativo foi codificado em ASP.NET MVC Razor, Blazor WebAssembly, C#, HTML, JavaScript e CSS
 * O frontend do aplicativo é feito em Bootstrap
 * Permite a fazer o upload de arquivo em vídeo (.mp4, .mov, .mkv, .webm e .avi), imagem (.png, .jpg, .jpeg, .webp e .bmp) e áudio/música (.mp3, .wav, .m4a, .aac e .ogg) para coleção
 * Oferece o timeline multi-trilha para colocar, alterar e organizar os vídeos/imagens, áudios/músicas e textos/títulos
